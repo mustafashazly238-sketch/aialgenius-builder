@@ -22,7 +22,7 @@ jobs:
       - name: Build
         env:
           APP_NAME: ${{ github.event.inputs.appName }}
-          FI\LES_B64: ${{ github.event.inputs.filesJson }}
+          FILES_B64: ${{ github.event.inputs.filesJson }}
         run: |
           mkdir -p app/www
           node -e "const fs=require('fs'),p=require('path'),f=JSON.parse(Buffer.from(process.env.FILES_B64,'base64').toString());for(const[k,v]of Object.entries(f)){const fp=p.normalize(p.join('app/www',k.replace(/^\\//,'')));fs.mkdirSync(p.dirname(fp),{recursive:true});fs.writeFileSync(fp,String(v));}if(!fs.existsSync('app/www/index.html')){const k=Object.keys(f)[0];fs.writeFileSync('app/www/index.html',k?String(f[k]):'App');}fs.writeFileSync('app/package.json',JSON.stringify({name:'aialgenius-app',version:'1.0.0'}));"
